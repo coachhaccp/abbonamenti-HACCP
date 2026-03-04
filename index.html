@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Tre Livelli di Assistenza HACCP</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:     #2e7d32;
+    --green-mid: #43a047;
+    --green-lt:  #e8f5e9;
+    --gold:      #c8940a;
+    --gold-lt:   #fffbea;
+    --text:      #1a1a2e;
+    --muted:     #6b7280;
+    --border:    #e5e7eb;
+    --radius:    18px;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f4f7f4;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #388e3c 100%);
+    padding: clamp(3rem, 8vw, 5.5rem) 1.5rem clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 65% 35%, rgba(255,255,255,0.08) 0%, transparent 55%);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #c8f5c8;
+    font-size: 0.73rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 99px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 5vw, 3.1rem);
+    color: #fff;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero p {
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: rgba(255,255,255,0.82);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* ── GRID ── */
+  .plans {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem) 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.6rem;
+    align-items: start;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(0,0,0,0.11); }
+
+  /* ── CARD HEAD ── */
+  .card-head { padding: 1.8rem 1.7rem 1.4rem; }
+  .plan-badge {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0.25rem 0.8rem;
+    border-radius: 99px;
+    margin-bottom: 0.9rem;
+  }
+  .card-head h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .card-head .plan-subtitle {
+    font-size: 0.82rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 1rem;
+    opacity: 0.75;
+  }
+
+  /* ── PRICE ── */
+  .price-block {
+    padding: 1.1rem 1.7rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .price-row { display: flex; align-items: baseline; gap: 0.3rem; }
+  .price-row .currency { font-size: 1.2rem; font-weight: 700; }
+  .price-row .amount { font-size: 2.6rem; font-weight: 900; line-height: 1; }
+  .price-row .period { font-size: 0.85rem; color: var(--muted); }
+  .price-annual {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-top: 0.6rem;
+    font-size: 0.80rem;
+    background: var(--green-lt);
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    padding: 0.4rem 0.75rem;
+    color: #1b5e20;
+  }
+  .price-annual strong { font-weight: 800; }
+  .save-pill {
+    margin-left: auto;
+    background: var(--green);
+    color: #fff;
+    font-size: 0.66rem; font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .card-vip .price-annual { background: var(--gold-lt); border-color: #f0d070; color: #7a5000; }
+  .card-vip .save-pill { background: var(--gold); }
+
+  /* ── BENEFIT BLOCK ── */
+  .benefit-block {
+    padding: 1.4rem 1.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 0.68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .benefit-block p {
+    font-size: 0.86rem;
+    color: #4b5563;
+    line-height: 1.7;
+  }
+  .benefit-block p + p { margin-top: 0.6rem; }
+
+  /* ── INCLUDES ── */
+  .includes-block { padding: 1.4rem 1.7rem; flex: 1; }
+  .includes-banner {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; font-weight: 600;
+    background: #f3f4f6; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 0.5rem 0.8rem;
+    margin-bottom: 1rem;
+    color: #374151;
+  }
+  .card-nostress .includes-banner { background: var(--green-lt); border-color: #a5d6a7; color: var(--green); }
+  .card-vip .includes-banner { background: var(--gold-lt); border-color: #f0d070; color: #7a5000; }
+
+  ul.features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  ul.features li {
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    font-size: 0.86rem; color: #374151; line-height: 1.55;
+  }
+  .icon {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.62rem; font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  /* ── CLARIFICATION ── */
+  .clarif {
+    margin: 1rem 1.7rem 1.4rem;
+    background: #fff8e1;
+    border-left: 4px solid #f9a825;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.81rem;
+    color: #5a3e00;
+    line-height: 1.6;
+  }
+
+  /* ── PLAN COLORS ── */
+  /* Basic */
+  .card-basic .plan-badge { background: var(--green-lt); color: var(--green); }
+  .card-basic .card-head h2 { color: var(--green); }
+  .card-basic .card-head .plan-subtitle { color: var(--green); }
+  .card-basic .price-row .amount { color: var(--green); }
+  .card-basic .price-row .currency { color: var(--green); }
+  .card-basic .icon { background: var(--green); }
+
+  /* No Stress */
+  .card-nostress { border-color: #a5d6a7; }
+  .card-nostress .card-head { background: linear-gradient(135deg, #f5fdf5, #edf7ed); }
+  .card-nostress .plan-badge { background: #c8e6c9; color: #1b5e20; }
+  .card-nostress .card-head h2 { color: #1b5e20; }
+  .card-nostress .card-head .plan-subtitle { color: #1b5e20; }
+  .card-nostress .price-block { border-color: #c8e6c9; }
+  .card-nostress .price-row .amount { color: #1b5e20; }
+  .card-nostress .price-row .currency { color: #1b5e20; }
+  .card-nostress .icon { background: #388e3c; }
+
+  /* VIP */
+  .card-vip {
+    border: 2px solid var(--gold);
+    box-shadow: 0 8px 40px rgba(200,148,10,0.18);
+    position: relative;
+  }
+  .card-vip:hover { box-shadow: 0 18px 56px rgba(200,148,10,0.28); }
+  .vip-ribbon {
+    position: absolute; top: 18px; right: -28px;
+    background: linear-gradient(135deg, #c8940a, #e5a800);
+    color: #fff;
+    font-size: 0.66rem; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0.28rem 2.5rem;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .card-vip .card-head { background: linear-gradient(135deg, #fffef5, var(--gold-lt)); }
+  .card-vip .plan-badge { background: var(--gold-lt); color: var(--gold); }
+  .card-vip .card-head h2 { color: #92670a; }
+  .card-vip .card-head .plan-subtitle { color: #92670a; }
+  .card-vip .price-block { border-color: #f0d070; background: var(--gold-lt); }
+  .card-vip .price-row .amount { color: #92670a; }
+  .card-vip .price-row .currency { color: #92670a; }
+  .card-vip .icon { background: var(--gold); }
+  .card-vip ul.features li { color: #2d1f00; }
+  .card-vip .section-label { color: #92670a; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    text-align: center;
+    padding: clamp(2.5rem, 6vw, 4rem) 1.5rem clamp(3rem, 6vw, 5rem);
+    background: #fff;
+    border-top: 1px solid var(--border);
+  }
+  .page-footer blockquote {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: #374151;
+    line-height: 1.75;
+    font-style: italic;
+    border-left: 4px solid var(--green);
+    padding-left: 1.2rem;
+    text-align: left;
+  }
+  .page-footer blockquote strong { color: var(--green); font-style: normal; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🥗 Consulenza Sicurezza Alimentare</div>
+  <h1>I Tre Livelli di Assistenza HACCP</h1>
+  <p>Tre modi diversi per essere in regola con la sicurezza alimentare, con il livello di supporto più adatto alla tua attività.</p>
+</div>
+
+<!-- CARDS -->
+<div class="plans">
+
+  <!-- ── PLAN 1: BASIC ── -->
+  <div class="card card-basic">
+    <div class="card-head">
+      <span class="plan-badge">Piano 1</span>
+      <h2>HACCP Basic</h2>
+      <p class="plan-subtitle">Per chi vuole avere un consulente di riferimento e restare aggiornato.</p>
+    </div>
+
+    <div class="price-block">
+      <div class="price-row">
+        <span class="currency">€</span>
+        <span class="amount">29</span>
+        <span class="period">/ mese</span>
+      </div>
+    </div>
+
+    <div class="benefit-block">
+      <div class="section-label">Il vantaggio per la tua azienda</div>
+      <p>Pensato per le aziende che hanno già un sistema HACCP attivo ma vogliono avere un consulente vicino in caso di necessità.</p>
+      <p>Permette di restare aggiornati sugli obblighi normativi e di avere un punto di riferimento quando nasce un dubbio o quando arriva un controllo.</p>
+      <p>Un servizio economico ma molto utile per mantenere il contatto con la consulenza e ricevere indicazioni pratiche.</p>
+    </div>
+
+    <div class="includes-block">
+      <div class="section-label">Cosa include il servizio</div>
+      <ul class="features">
+        <li><span class="icon">✓</span>Assistenza e aggiornamento normativo</li>
+        <li><span class="icon">✓</span>Risposte alle domande quando necessario</li>
+        <li><span class="icon">✓</span>Supporto in caso di controllo ufficiale</li>
+        <li><span class="icon">✓</span>Accesso ai mini-corsi registrati</li>
+        <li><span class="icon">✓</span>Fino a <strong>5 attestati di formazione</strong> all'anno (corsi base 2h o mini-corsi)</li>
+        <li><span class="icon">✓</span>Guide pratiche sui principali adempimenti nel settore alimentare</li>
+        <li><span class="icon">✓</span>Gestione scadenze e documenti tramite <strong>App dedicata</strong></li>
+      </ul>
+    </div>
+    <div class="clarif">⚠️ Il piano di autocontrollo <strong>non viene aggiornato</strong> in questo servizio.</div>
+  </div>
+
+  <!-- ── PLAN 2: NO STRESS ── -->
+  <div class="card card-nostress">
+    <div class="card-head">
+      <span class="plan-badge">Piano 2</span>
+      <h2>HACCP No Stress</h2>
+      <p class="plan-subtitle">Per chi vuole applicare correttamente il piano HACCP senza stress.</p>
+    </div>
+
+    <div class="price-block">
+      <div class="price-row">
+        <span class="currency">€</span>
+        <span class="amount">62</span>
+        <span class="period">/ mese &nbsp;·&nbsp; mensile</span>
+      </div>
+      <div class="price-annual">
+        🔄 Rinnovo annuale: <strong>€49 / mese</strong>
+        <span class="save-pill">Risparmi €156/anno</span>
+      </div>
+    </div>
+
+    <div class="benefit-block">
+      <div class="section-label">Il vantaggio per la tua azienda</div>
+      <p>Molte aziende hanno un piano di autocontrollo, ma la difficoltà vera è applicarlo nella pratica.</p>
+      <p>Questo servizio aiuta a capire come mettere in pratica tutte le procedure richieste dal sistema HACCP e come verificare che vengano applicate correttamente.</p>
+      <p>Il consulente può verificare i documenti che l'azienda prepara e dare indicazioni concrete su come migliorarli.</p>
+    </div>
+
+    <div class="includes-block">
+      <div class="includes-banner">✅ Include tutto il piano <strong>Basic</strong>, più:</div>
+      <div class="section-label">In aggiunta</div>
+      <ul class="features">
+        <li><span class="icon">✓</span>Partecipazione in diretta a tutti i corsi di sicurezza alimentare</li>
+        <li><span class="icon">✓</span>Accesso ai corsi complementari e ai corsi base</li>
+        <li><span class="icon">✓</span>Possibilità di inviare documenti per verifica</li>
+        <li><span class="icon">✓</span>Indicazioni pratiche su come applicare le procedure</li>
+        <li><span class="icon">✓</span>Risposte più rapide alle domande operative</li>
+        <li><span class="icon">✓</span>Attestati per tutta la formazione prevista dal sistema di autocontrollo</li>
+      </ul>
+    </div>
+    <div class="clarif">⚠️ Il consulente <strong>verifica i documenti</strong> ma non crea direttamente le procedure.</div>
+  </div>
+
+  <!-- ── PLAN 3: VIP ── -->
+  <div class="card card-vip">
+    <div class="vip-ribbon">⭐ VIP</div>
+    <div class="card-head">
+      <span class="plan-badge">✨ Piano 3</span>
+      <h2>HACCP VIP</h2>
+      <p class="plan-subtitle">Per chi vuole essere guidato passo passo da un consulente.</p>
+    </div>
+
+    <div class="price-block">
+      <div class="price-row">
+        <span class="currency">€</span>
+        <span class="amount">97</span>
+        <span class="period">/ mese &nbsp;·&nbsp; mensile</span>
+      </div>
+      <div class="price-annual">
+        🔄 Rinnovo annuale: <strong>€77 / mese</strong>
+        <span class="save-pill">Risparmi €240/anno</span>
+      </div>
+    </div>
+
+    <div class="benefit-block">
+      <div class="section-label">Il vantaggio per la tua azienda</div>
+      <p>Pensato per le aziende che vogliono un supporto continuo. Il consulente lavora insieme all'azienda e la aiuta concretamente ad applicare tutte le procedure richieste.</p>
+      <p>Non bisogna aspettare il problema o il controllo: il lavoro viene organizzato e pianificato insieme.</p>
+      <p>È il servizio ideale per chi vuole un tutor che lo accompagni nel mantenere l'azienda sempre in regola.</p>
+    </div>
+
+    <div class="includes-block">
+      <div class="includes-banner">✅ Include tutto il piano <strong>No Stress</strong>, più:</div>
+      <div class="section-label">Servizi esclusivi VIP</div>
+      <ul class="features">
+        <li><span class="icon">✓</span>Aggiornamento continuo dei documenti HACCP</li>
+        <li><span class="icon">✓</span>Creazione di procedure personalizzate quando necessario</li>
+        <li><span class="icon">✓</span>Supporto durante l'applicazione degli obblighi di legge</li>
+        <li><span class="icon">✓</span>Guida pratica passo passo</li>
+        <li><span class="icon">✓</span>Supporto operativo più ampio</li>
+        <li><span class="icon">✓</span>Piano di autocontrollo sempre aggiornato</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <blockquote>
+    "Scegli il livello di supporto più adatto alla tua attività.<br>
+    <strong>La sicurezza alimentare non è solo avere un documento: è saperlo applicare ogni giorno.</strong>"
+  </blockquote>
+</div>
+
+</body>
+</html>
